@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DevSecOps by Sarvar Nadaf | Build a production DevSecOps pipeline on AWS</title>
+  <meta name="description" content="A free, hands-on course for beginners: build a production-grade DevSecOps pipeline on AWS with open-source tools, from the first commit to a canary release in prod.">
+  <meta name="theme-color" content="#080a0f">
+  <meta property="og:title" content="DevSecOps by Sarvar Nadaf">
+  <meta property="og:description" content="Build a production-grade DevSecOps pipeline on AWS with open-source tools. Free, for beginners.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/assets/img/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DevSecOps by Sarvar Nadaf: ship secure software, from commit to prod">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SarvarN_04">
+  <meta name="twitter:image" content="/assets/img/og-cover.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <script src="/assets/js/brand-icons.js" defer></script>
+  <script src="/assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="atmos" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span><span class="grid-lines"></span></div>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="/" data-link aria-label="DevSecOps by Sarvar Nadaf, home">
+        <img src="/assets/img/mark.svg" alt="" width="28" height="28">
+        <span class="brand-text"><strong>DevSecOps</strong><em>by Sarvar Nadaf</em></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="/curriculum" data-link>Curriculum</a>
+        <a href="/pipeline" data-link>Pipeline</a>
+        <a href="/tools" data-link>Tools</a>
+        <a href="/environments" data-link>Environments</a>
+        <a href="/glossary" data-link>Glossary</a>
+        <a href="/about" data-link>About</a>
+      </nav>
+      <div class="top-actions">
+        <button class="search-btn" id="open-search" type="button" aria-label="Search the course">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>Search</span><kbd>/</kbd>
+        </button>
+        <span class="env-badge" id="env-badge" title="The environment serving this page">local</span>
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="loading" aria-live="polite">Loading the course…</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-in">
+      <div>
+        <p class="footer-brand"><img src="/assets/img/mark.svg" alt="" width="22" height="22"> DevSecOps by Sarvar Nadaf</p>
+        <p class="muted small">Free, open-source, hands-on. This site is the app the course pipeline builds, scans and ships.</p>
+      </div>
+      <div class="footer-links" id="footer-links"></div>
+      <p class="muted small build" id="build-info"></p>
+    </div>
+  </footer>
+
+  <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Search" hidden>
+    <div class="palette-card">
+      <div class="palette-input">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="palette-q" type="search" placeholder="Search tools, parts and terms…" autocomplete="off" aria-controls="palette-results">
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="palette-results" id="palette-results" role="listbox"></ul>
+    </div>
+  </div>
+</body>
+</html>
