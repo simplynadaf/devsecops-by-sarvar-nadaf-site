@@ -82,7 +82,7 @@
         <div class="wrap">
           <span class="pill rv"><span class="dot"></span>${parts.length} parts &middot; ${tools.length} open source tools &middot; free</span>
           <h1 class="rv d1"><span class="line">Ship secure.</span><span class="line grad">Every single commit.</span></h1>
-          <p class="lede rv d2">Build a production grade <strong>DevSecOps pipeline on AWS</strong>, one stage at a time. Real tools, real failures, real fixes, from the first commit to a canary release in prod.</p>
+          <p class="lede rv d2"><span class="lede-long">Build a production grade <strong>DevSecOps pipeline on AWS</strong>, one stage at a time. Real tools, real failures, real fixes, from the first commit to a canary release in prod.</span><span class="lede-short">Build a production grade <strong>DevSecOps pipeline on AWS</strong>, one stage at a time, with real tools.</span></p>
           <div class="cta-row rv d3">
             <a class="btn btn-primary" href="/curriculum" data-link>Start the course ${svg("arrow")}</a>
             <a class="btn btn-ghost" href="${YOUTUBE}" target="_blank" rel="noopener">${svg("play")} Watch on YouTube</a>
@@ -810,7 +810,9 @@ ${dedication()}
   // ---------- after every render ----------
   function enhance() {
     wireDedication();
-    const els = main.querySelectorAll(".rv");
+    // the hero is the first screen: show it right away, never wait for a scroll
+    main.querySelectorAll(".hero .rv").forEach((e) => e.classList.add("in"));
+    const els = main.querySelectorAll(".rv:not(.in)");
     if (reduced || !("IntersectionObserver" in window)) { els.forEach((e) => e.classList.add("in")); }
     else {
       const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
