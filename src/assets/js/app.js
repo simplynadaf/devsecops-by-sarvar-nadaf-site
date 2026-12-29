@@ -42,7 +42,7 @@
     ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
   };
   const BRAND = () => window.BRAND_ICONS || {};
-  const LOGO_FILES = new Set(["argo-rollouts", "argocd", "aws-eks", "checkov", "cosign", "defectdojo", "dependency-check", "docker", "falco", "flyway", "git", "github", "gitleaks", "grafana", "hadolint", "helm", "jenkins", "junit", "k6", "kubernetes", "kubescape", "kyverno", "loki", "maven", "mockito", "nexus", "playwright", "prometheus", "prowler", "semgrep", "sonarqube", "telegram", "terraform", "trivy", "zap"]);
+  const LOGO_FILES = new Set(["argo-rollouts", "argocd", "aws-eks", "checkov", "cosign", "defectdojo", "dependency-check", "docker", "falco", "flyway", "git", "github", "gitleaks", "grafana", "hadolint", "helm", "jenkins", "junit", "k6", "kubernetes", "kubescape", "kyverno", "loki", "maven", "mockito", "nexus", "playwright", "prometheus", "prowler", "quality-gate", "semgrep", "sonarqube", "telegram", "terraform", "trivy", "zap"]);
   const MONO = { jacoco: "JaC", "external-secrets": "ES" };
   const ico = (id) => {
     if (LOGO_FILES.has(id)) return `<span class="ico"><img src="/assets/img/tools/${esc(id)}.webp" alt="" loading="lazy" decoding="async"></span>`;
@@ -94,6 +94,7 @@
             </div>
             <div class="hero-meta"><span><b>${stageList.length}</b> pipeline stages</span><span><b>3</b> environments</span><span><b>${recorded}</b> parts recorded</span><span><b>$0</b> in licences</span></div>
           </div>
+          <div class="logo-strip rv d4" aria-label="The ${tools.length} open source tools in the course"><div class="logo-track">${[...tools, ...tools].map((t, k) => `<a href="/tools/${esc(t.id)}" data-link title="${esc(t.name)}" ${k >= tools.length ? 'aria-hidden="true" tabindex="-1"' : ""}>${ico(t.id)}</a>`).join("")}</div></div>
         </div>
       </section>
 
@@ -228,6 +229,7 @@
         </div>
       </section>
 
+${dedication()}
       <section class="section-tight">
         <div class="wrap">
           <div class="finale glass rv">
@@ -603,22 +605,46 @@
   }
 
   // ---------- pipeline ----------
+  const PHASES = [
+    { name: "Build and test", line: "Every commit is checked out, scanned for secrets, built and unit tested.", ids: ["code", "build", "test"] },
+    { name: "Analyse the code", line: "Static analysis and known vulnerable libraries, before anything is packaged.", ids: ["analyse", "dependencies"] },
+    { name: "Package and secure", line: "One image, scanned for CVEs and signed, so only what we built can run.", ids: ["package", "scan", "sign"] },
+    { name: "Provision and deploy", line: "Infrastructure as code, a Helm release, then real attacks against preprod.", ids: ["provision", "deploy", "verify"] },
+    { name: "Run and observe", line: "Policies at the door, a canary release, and eyes on everything in prod.", ids: ["guard", "release", "observe"] },
+  ];
   async function pipelinePage() {
-    const [stages, tools] = await Promise.all([api("/stages"), api("/tools")]);
+    const [stages, tools, modules] = await Promise.all([api("/stages"), api("/tools"), api("/modules")]);
     const tmap = toolMap(tools);
-    const list = [...stages].sort((a, b) => a.order - b.order);
-    setMeta("Pipeline", `${list.length} stages from commit to production, and the tools at each one.`);
+    const parts = allParts(modules);
+    const byId = Object.fromEntries(stages.map((s) => [s.id, s]));
+    const partsFor = (s) => parts.filter((p) => p.tools.some((t) => t !== "jenkins" && s.tools.includes(t)));
+    setMeta("Pipeline", `${stages.length} stages in ${PHASES.length} phases from commit to production, and the tools at each one.`);
     main.innerHTML = `
-      <div class="wrap-n">
+      <div class="wrap">
         <header class="page-head">
           <span class="eyebrow rv">The pipeline</span>
-          <h1 class="rv">${list.length} stages from<br><span class="grad">commit to production.</span></h1>
-          <p class="lede rv">One commit enters at the top. It reaches users only if every stage below says yes.</p>
+          <h1 class="rv">${stages.length} stages from<br><span class="grad">commit to production.</span></h1>
+          <p class="lede rv">One commit enters on the left. It reaches users only if every stage says yes. Here is every stage, the tool that runs it, and the part of the course that builds it.</p>
         </header>
-        <ol class="flow">${list.map((s) => `
-          <li class="flow-item rv"><span class="flow-dot"><span class="grad">${pad(s.order)}</span></span>
-            <div class="glass"><h2>${esc(s.name)}</h2><p>${esc(s.summary)}</p><p class="shift"><b>Shift left:</b> ${esc(s.shiftLeft)}</p><div class="chips">${toolChips(s.tools, tmap)}</div></div>
-          </li>`).join("")}</ol>
+        <nav class="phase-rail rv" aria-label="Pipeline phases">${PHASES.map((ph, i) => `
+          <a href="#phase-${i + 1}" class="phase-step"><span class="n">${pad(i + 1)}</span><span class="t">${esc(ph.name)}</span><span class="logos">${[...new Set(ph.ids.flatMap((id) => byId[id]?.tools || []))].slice(0, 4).map((t) => ico(t)).join("")}</span></a>`).join("")}
+        </nav>
+        ${PHASES.map((ph, i) => `
+          <section class="phase" id="phase-${i + 1}">
+            <div class="phase-head rv"><span class="eyebrow">Phase ${pad(i + 1)}</span><h2>${esc(ph.name)}</h2><p>${esc(ph.line)}</p></div>
+            <div class="stage-grid">${ph.ids.map((id) => byId[id]).filter(Boolean).map((s) => {
+              const ps = partsFor(s);
+              const live = ps.some((p) => p.status !== "planned");
+              return `<article class="stage-card glass rv">
+                <div class="sc-top"><span class="sc-num">STAGE ${pad(s.order)}</span><span class="status ${live ? "recording" : "planned"}">${live ? "Recorded" : "Planned"}</span></div>
+                <h3>${esc(s.name)}</h3>
+                <p>${esc(s.summary)}</p>
+                <div class="tool-tiles">${s.tools.map((t) => `<a class="tool-tile" href="/tools/${esc(t)}" data-link>${ico(t)}<span>${esc(tmap[t]?.name || t)}</span></a>`).join("")}${s.tools.includes("sonarqube") ? `<a class="tool-tile" href="/parts/sonarqube-quality-gate" data-link>${ico("quality-gate")}<span>Quality Gate</span></a>` : ""}</div>
+                <p class="shift"><b>Shift left:</b> ${esc(s.shiftLeft)}</p>
+                ${ps.length ? `<div class="sc-parts">${ps.slice(0, 4).map((p) => `<a href="/parts/${esc(p.slug)}" data-link>Part ${pad(p.number)}</a>`).join("")}</div>` : ""}
+              </article>`;
+            }).join("")}</div>
+          </section>`).join("")}
       </div>`;
   }
 
@@ -693,7 +719,37 @@
           <div class="sec-head"><span class="eyebrow rv">How it is taught</span><h2 class="rv">Five rules, every part.</h2></div>
           <div class="stats">${course.principles.map((p, i) => `<div class="stat glass rv" data-d="${i % 5}"><b class="grad b-40">${pad(i + 1)}</b><span class="ink-17">${esc(p)}</span></div>`).join("")}</div>
         </section>
-      </div>`;
+      </div>${dedication()}`;
+  }
+
+  // ---------- dedication ----------
+  const CB_URL = "https://aws.amazon.com/developer/community/community-builders/";
+  // set to "/assets/img/aws-community-builders.png" once the official logo from the member kit is in src/assets/img
+  const CB_LOGO = "";
+  const dedication = () => `
+      <section class="section-tight" id="thanks">
+        <div class="wrap">
+          <div class="cb glass rv">
+            <div class="cb-mark ${CB_LOGO ? "" : "no-logo"}">${CB_LOGO ? `<img src="${CB_LOGO}" alt="AWS Community Builders logo" width="220" height="220" decoding="async" data-cb-logo>` : ""}<span class="cb-word" aria-hidden="true">AWS<br>Community<br>Builders</span></div>
+            <div class="cb-text">
+              <span class="eyebrow cb-eyebrow">Dedicated to</span>
+              <h2>The AWS Community Builders program.</h2>
+              <p>This course exists because of a community that taught me to learn in public and give it back. Thank you to every AWS Community Builder who shares what they build, and to the community managers who run the program, answer the questions and keep the doors open for people like me.</p>
+              <p class="cb-pledge">So this one is for you, and for anyone starting out: 30 parts, every tool open source, every line of code on GitHub, free forever.</p>
+              <div class="cb-chips"><span>${svg("check")}100% free</span><span>${svg("check")}Open source tools only</span><span>${svg("check")}Built in public</span></div>
+              <a class="btn btn-ghost cb-link" href="${CB_URL}" target="_blank" rel="noopener">About the program ${svg("ext")}</a>
+            </div>
+          </div>
+        </div>
+      </section>`;
+  // show the logo tile only when the logo file is there
+  function wireDedication() {
+    main.querySelectorAll("[data-cb-logo]").forEach((img) => {
+      const box = img.closest(".cb-mark");
+      const ok = () => box.classList.add("has-logo");
+      const bad = () => { img.remove(); box.classList.add("no-logo"); };
+      if (img.complete) (img.naturalWidth ? ok() : bad()); else { img.addEventListener("load", ok); img.addEventListener("error", bad); }
+    });
   }
 
   // ---------- videos ----------
@@ -753,6 +809,7 @@
 
   // ---------- after every render ----------
   function enhance() {
+    wireDedication();
     const els = main.querySelectorAll(".rv");
     if (reduced || !("IntersectionObserver" in window)) { els.forEach((e) => e.classList.add("in")); }
     else {
