@@ -591,7 +591,7 @@ ${dedication()}
               <div><dt>Category</dt><dd>${esc(t.category)}</dd></div>
               <div><dt>Licence</dt><dd>${esc(t.licence)}</dd></div>
               <div><dt>Stage</dt><dd>${esc(stage?.name || t.stage)}</dd></div>
-              <div><dt>Website</dt><dd><a class="link-arrow" href="${esc(t.website)}" target="_blank" rel="noopener">${esc(t.website.replace(/^https:\/\//, ""))}</a></dd></div>
+              <div><dt>Website</dt><dd><a class="link-arrow" href="${esc(t.website)}" target="_blank" rel="noopener">${esc(t.website.replace(/^https?:\/\/(www\.)?/, "").split("/")[0])}</a></dd></div>
             </dl></section>
             <section class="box glass rv"><h2>Used in</h2>${usedIn.length ? `<div class="links-list">${usedIn.map((p) => `<a href="/parts/${esc(p.slug)}" data-link><span class="mono faint">${pad(p.number)}</span>${esc(p.title)}</a>`).join("")}</div>` : `<p class="muted">Used across the platform parts.</p>`}</section>
           </aside>

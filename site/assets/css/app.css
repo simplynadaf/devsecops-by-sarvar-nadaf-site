@@ -746,3 +746,6 @@ svg.stroke { fill: none !important; stroke: currentColor !important; stroke-widt
   .hero .cta-row { flex-direction: column; align-items: stretch; width: min(320px, 100%); margin-inline: auto; }
   .hero .cta-row .btn { height: 42px; }
 }
+.facts div > * { min-width: 0; }
+.facts dd { overflow-wrap: anywhere; }
+.aside, .aside > * { min-width: 0; }
