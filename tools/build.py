@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
-"""Export the DevSecOps course site (Spring Boot app) to a static site for GitHub Pages.
+"""Build the official course website (devsecops.sarvarnadaf.com) for GitHub Pages.
 
 Usage: python3 tools/build.py <path-to-devsecops-course-site.jar> <out-dir>
+
+The front end lives in src/ of this repo. The course content (parts, tools, stages,
+glossary) still has one source of truth: the course app's JSON API, so the jar is read too.
 
 What it does:
   1. starts the jar on a free local port
   2. saves every JSON API response the front end uses as api/<path>.json
-  3. copies the front end (index.html, assets, icons) and adds one index.html per route,
+  3. copies the front end from src/ and adds one index.html per route,
      so deep links like /tools/trivy return 200
   4. points the front end at the .json files and moves search into the browser
   5. writes robots.txt, sitemap.xml, 404.html, CNAME and .nojekyll
 """
-import json, shutil, socket, subprocess, sys, time, urllib.request, zipfile
+import json, shutil, socket, subprocess, sys, time, urllib.request
 from pathlib import Path
 
 JAR, OUT = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
@@ -42,13 +45,8 @@ try:
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
 
-    # 1. the front end, straight from the jar
-    with zipfile.ZipFile(JAR) as z:
-        jar = [n for n in z.namelist() if n.startswith("BOOT-INF/classes/static/") and not n.endswith("/")]
-        for n in jar:
-            dest = OUT / n[len("BOOT-INF/classes/static/"):]
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_bytes(z.read(n))
+    # 1. the front end, from src/ in this repo
+    shutil.copytree(Path(__file__).resolve().parent.parent / "src", OUT, dirs_exist_ok=True)
 
     # 2. the API, as static JSON
     def save(path):
@@ -98,7 +96,10 @@ try:
 
     # 4. robots + sitemap from the app itself
     (OUT / "robots.txt").write_bytes(get("/robots.txt"))
-    (OUT / "sitemap.xml").write_bytes(get("/sitemap.xml"))
+    sm = get("/sitemap.xml").decode()
+    if "/videos<" not in sm:
+        sm = sm.replace("</loc></url>", "</loc></url>\n  <url><loc>https://" + DOMAIN + "/videos</loc></url>", 1)
+    (OUT / "sitemap.xml").write_text(sm)
 finally:
     app.terminate(); app.wait(timeout=30)
 
@@ -117,7 +118,7 @@ js.write_text(s)
 
 # 6. one real page per route, so deep links return 200
 index_html = (OUT / "index.html").read_text()
-routes = ["curriculum", "pipeline", "tools", "environments", "glossary", "about"]
+routes = ["videos", "curriculum", "pipeline", "tools", "environments", "glossary", "about"]
 routes += ["tools/" + t for t in tool_ids] + ["parts/" + p["slug"] for p in parts]
 for r in routes:
     d = OUT / r
@@ -125,8 +126,7 @@ for r in routes:
     (d / "index.html").write_text(index_html)
 
 # 7. GitHub Pages extras
-err = OUT / "error/404.html"
-shutil.copy(err if err.exists() else OUT / "index.html", OUT / "404.html")
+shutil.copy(OUT / "index.html", OUT / "404.html")
 (OUT / "CNAME").write_text(DOMAIN + "\n")
 (OUT / ".nojekyll").write_text("")
 print(f"static site: {OUT}  routes {len(routes)}  tools {len(tool_ids)}  parts {len(parts)}  search {len(index)}")
