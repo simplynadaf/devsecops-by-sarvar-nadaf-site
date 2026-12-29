@@ -60,6 +60,9 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
 .wrap { width: min(var(--wrap), 100% - 44px); margin-inline: auto; }
 .wrap-n { width: min(880px, 100% - 44px); margin-inline: auto; }
 .grad { background: var(--aurora); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* background-clip:text only paints inside the box; pad it so descenders (g, y, p) are not cut */
+.grad { padding-bottom: .14em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.line.grad { margin-bottom: -.14em; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- sky: the ambient background ---------- */
