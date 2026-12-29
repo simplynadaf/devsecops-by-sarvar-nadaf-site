@@ -703,3 +703,8 @@ svg.stroke { fill: none !important; stroke: currentColor !important; stroke-widt
 .cb-foot a { color: #ffb84d; }
 .cb-foot a:hover { text-decoration: underline; }
 @media (max-width: 760px) { .cb { grid-template-columns: minmax(0, 1fr); } .cb-mark { width: min(220px, 70%); justify-self: center; } .cb-text { text-align: left; } }
+
+/* official logo shown unaltered on a white tile (its wordmark is dark navy) */
+.cb-mark.logo { aspect-ratio: auto; background: #fff; border-color: rgba(255,153,0,.45); padding: clamp(22px, 3vw, 34px); box-shadow: 0 30px 70px -30px rgba(255,153,0,.45), 0 0 0 6px rgba(255,255,255,.04); }
+.cb-mark.logo img { width: 100%; }
+@media (max-width: 760px) { .cb-mark.logo { width: min(300px, 86%); } }

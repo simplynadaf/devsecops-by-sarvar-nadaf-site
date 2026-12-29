@@ -725,12 +725,12 @@ ${dedication()}
   // ---------- dedication ----------
   const CB_URL = "https://aws.amazon.com/developer/community/community-builders/";
   // set to "/assets/img/aws-community-builders.png" once the official logo from the member kit is in src/assets/img
-  const CB_LOGO = "";
+  const CB_LOGO = "/assets/img/aws-community-builders.png";
   const dedication = () => `
       <section class="section-tight" id="thanks">
         <div class="wrap">
           <div class="cb glass rv">
-            <div class="cb-mark ${CB_LOGO ? "" : "no-logo"}">${CB_LOGO ? `<img src="${CB_LOGO}" alt="AWS Community Builders logo" width="220" height="220" decoding="async" data-cb-logo>` : ""}<span class="cb-word" aria-hidden="true">AWS<br>Community<br>Builders</span></div>
+            <div class="cb-mark ${CB_LOGO ? "logo" : "no-logo"}">${CB_LOGO ? `<img src="${CB_LOGO}" alt="AWS Community Builders logo" width="688" height="400" decoding="async" data-cb-logo>` : ""}<span class="cb-word" aria-hidden="true">AWS<br>Community<br>Builders</span></div>
             <div class="cb-text">
               <span class="eyebrow cb-eyebrow">Dedicated to</span>
               <h2>The AWS Community Builders program.</h2>
