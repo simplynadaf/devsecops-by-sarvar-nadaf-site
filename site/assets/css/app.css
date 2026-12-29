@@ -708,3 +708,33 @@ svg.stroke { fill: none !important; stroke: currentColor !important; stroke-widt
 .cb-mark.logo { aspect-ratio: auto; background: #fff; border-color: rgba(255,153,0,.45); padding: clamp(22px, 3vw, 34px); box-shadow: 0 30px 70px -30px rgba(255,153,0,.45), 0 0 0 6px rgba(255,255,255,.04); }
 .cb-mark.logo img { width: 100%; }
 @media (max-width: 760px) { .cb-mark.logo { width: min(300px, 86%); } }
+
+/* ---------- hero: one screen on phones too ---------- */
+@media (max-width: 640px) {
+  .hero { padding: clamp(18px, 3.5vh, 36px) 0 clamp(14px, 2.5vh, 28px); }
+  .hero .pill { margin-bottom: clamp(10px, 2vh, 20px); font-size: 12px; }
+  .hero h1 { font-size: clamp(34px, min(11vw, 6.4vh), 52px); }
+  .hero .lede { font-size: clamp(15px, 2.2vh, 17px); margin-top: clamp(10px, 2vh, 18px); line-height: 1.42; }
+  .hero .cta-row { margin-top: clamp(14px, 2.6vh, 24px); flex-wrap: nowrap; gap: 8px; }
+  .hero .cta-row .btn { height: 44px; padding: 0 16px; font-size: 15px; }
+  .hero-stage { margin-top: clamp(10px, 2.4vh, 28px); }
+  .beam { height: clamp(70px, 11vh, 110px); }
+  .beam-labels span { font-size: 8.5px; letter-spacing: .02em; }
+  .hero-meta { gap: 4px 14px; font-size: 12.5px; margin-top: 8px; }
+  .logo-strip { margin-top: clamp(10px, 2vh, 20px); }
+  .logo-track .ico { width: 34px; height: 34px; }
+}
+@media (max-width: 640px) and (max-height: 760px) {
+  .hero .lede { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .hero-meta span:nth-child(n+3) { display: none; }
+}
+@media (max-width: 640px) and (max-height: 680px) {
+  .hero-meta { display: none; }
+  .beam { height: 64px; }
+}
+
+/* ---------- curriculum: cards stay put ---------- */
+.part-card.glass.lift { transition: border-color .3s, box-shadow .4s var(--ease), opacity 1s var(--ease), transform 1s var(--ease); }
+.part-card.glass.lift:hover { transform: none; border-color: rgba(94,242,200,.35); box-shadow: 0 0 0 1px rgba(94,242,200,.18), 0 40px 80px -40px rgba(0,0,0,.9); }
+.part-card.rv { transition-delay: 0s; }
+.parts .part-card h3 { text-wrap: pretty; }
