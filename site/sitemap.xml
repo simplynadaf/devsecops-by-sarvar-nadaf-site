@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://devsecops.sarvarnadaf.com/</loc></url>
+  <url><loc>https://devsecops.sarvarnadaf.com/videos</loc></url>
   <url><loc>https://devsecops.sarvarnadaf.com/curriculum</loc></url>
   <url><loc>https://devsecops.sarvarnadaf.com/pipeline</loc></url>
   <url><loc>https://devsecops.sarvarnadaf.com/tools</loc></url>
@@ -14,6 +15,7 @@
   <url><loc>https://devsecops.sarvarnadaf.com/parts/maven-build</loc></url>
   <url><loc>https://devsecops.sarvarnadaf.com/parts/unit-testing</loc></url>
   <url><loc>https://devsecops.sarvarnadaf.com/parts/sonarqube-quality-gate</loc></url>
+  <url><loc>https://devsecops.sarvarnadaf.com/parts/semgrep-sast</loc></url>
   <url><loc>https://devsecops.sarvarnadaf.com/parts/owasp-dependency-check</loc></url>
   <url><loc>https://devsecops.sarvarnadaf.com/parts/nexus-artifacts</loc></url>
   <url><loc>https://devsecops.sarvarnadaf.com/parts/docker-and-hadolint</loc></url>
@@ -27,10 +29,13 @@
   <url><loc>https://devsecops.sarvarnadaf.com/parts/k6-load-testing</loc></url>
   <url><loc>https://devsecops.sarvarnadaf.com/parts/owasp-zap-dast</loc></url>
   <url><loc>https://devsecops.sarvarnadaf.com/parts/kyverno-policies</loc></url>
+  <url><loc>https://devsecops.sarvarnadaf.com/parts/falco-runtime-security</loc></url>
+  <url><loc>https://devsecops.sarvarnadaf.com/parts/kubescape-and-prowler</loc></url>
   <url><loc>https://devsecops.sarvarnadaf.com/parts/argocd-gitops</loc></url>
   <url><loc>https://devsecops.sarvarnadaf.com/parts/argo-rollouts-canary</loc></url>
   <url><loc>https://devsecops.sarvarnadaf.com/parts/monitoring-and-alerts</loc></url>
   <url><loc>https://devsecops.sarvarnadaf.com/parts/database-migrations</loc></url>
+  <url><loc>https://devsecops.sarvarnadaf.com/parts/defectdojo-findings</loc></url>
   <url><loc>https://devsecops.sarvarnadaf.com/parts/full-pipeline-demo</loc></url>
   <url><loc>https://devsecops.sarvarnadaf.com/parts/teardown-and-static-site</loc></url>
   <url><loc>https://devsecops.sarvarnadaf.com/tools/git</loc></url>
@@ -66,4 +71,9 @@
   <url><loc>https://devsecops.sarvarnadaf.com/tools/grafana</loc></url>
   <url><loc>https://devsecops.sarvarnadaf.com/tools/loki</loc></url>
   <url><loc>https://devsecops.sarvarnadaf.com/tools/telegram</loc></url>
+  <url><loc>https://devsecops.sarvarnadaf.com/tools/semgrep</loc></url>
+  <url><loc>https://devsecops.sarvarnadaf.com/tools/falco</loc></url>
+  <url><loc>https://devsecops.sarvarnadaf.com/tools/kubescape</loc></url>
+  <url><loc>https://devsecops.sarvarnadaf.com/tools/prowler</loc></url>
+  <url><loc>https://devsecops.sarvarnadaf.com/tools/defectdojo</loc></url>
 </urlset>
