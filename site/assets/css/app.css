@@ -373,7 +373,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
 
 /* part page */
 .part-hero { display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: end; }
-.part-big { font: 750 clamp(110px, 16vw, 220px)/.8 var(--sans); letter-spacing: -.07em; background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0)); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; }
+.part-big { font: 750 clamp(110px, 16vw, 220px)/1.05 var(--sans); letter-spacing: -.05em; padding: .03em .08em .05em .02em; background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0)); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; }
 .layout-2 { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: clamp(24px, 4vw, 56px); align-items: start; }
 .aside { position: sticky; top: calc(var(--nav-h) + 24px); display: grid; gap: 14px; }
 .box { padding: 24px; border-radius: var(--r-m); }
