@@ -201,8 +201,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
 /* ---------- sticky pipeline story ---------- */
 .story { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 6vw, 90px); }
 .story-pin { position: sticky; top: calc(var(--nav-h) + 8vh); height: fit-content; }
-.story-visual { aspect-ratio: 1 / 1; max-height: 70vh; padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
-.sv-num { font: 700 clamp(90px, 13vw, 170px)/.85 var(--sans); letter-spacing: -.06em; }
+.story-visual { min-height: min(70vh, 545px); padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; justify-content: space-between; gap: 22px; overflow: hidden; }
+.sv-num { font: 700 clamp(72px, min(13vw, 19vh), 170px)/1.02 var(--sans); letter-spacing: -.045em; padding: .03em .08em .04em .02em; display: inline-block; }
 .sv-name { font-size: clamp(28px, 3.2vw, 42px); font-weight: 700; letter-spacing: -.03em; margin-top: 10px; }
 .sv-left { color: var(--muted); margin-top: 12px; font-size: 16px; }
 .sv-tools { display: flex; flex-wrap: wrap; gap: 10px; }
