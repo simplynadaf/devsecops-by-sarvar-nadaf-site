@@ -123,7 +123,8 @@ routes += ["tools/" + t for t in tool_ids] + ["parts/" + p["slug"] for p in part
 for r in routes:
     d = OUT / r
     d.mkdir(parents=True, exist_ok=True)
-    (d / "index.html").write_text(index_html)
+    # each page says its own address in the link preview (og:url)
+    (d / "index.html").write_text(index_html.replace(f'<meta property="og:url" content="https://{DOMAIN}/">', f'<meta property="og:url" content="https://{DOMAIN}/{r}/">'))
 
 # 7. GitHub Pages extras
 shutil.copy(OUT / "index.html", OUT / "404.html")
