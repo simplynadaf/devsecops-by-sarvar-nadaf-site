@@ -752,3 +752,15 @@ svg.stroke { fill: none !important; stroke: currentColor !important; stroke-widt
 .facts div > * { min-width: 0; }
 .facts dd { overflow-wrap: anywhere; }
 .aside, .aside > * { min-width: 0; }
+
+/* direct links for a part: GitHub lesson, YouTube video (or the playlist), Dev.to article */
+.part-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.part-links a { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.03); font-size: 13px; line-height: 1.2; transition: background .2s, border-color .2s; }
+.part-links a:hover { background: rgba(255,255,255,.08); border-color: var(--line-2); }
+.part-links svg { width: 14px; height: 14px; flex-shrink: 0; }
+.used-in .used-row { display: grid; gap: 0; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,.02); }
+.used-in .used-row > a { padding: 4px 2px; border: 0; background: none; }
+.used-in .used-row .part-links { margin-top: 4px; }
+.links-list .part-links { display: flex; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font-size: 13px; gap: 6px; }
+.links-list .part-links a { padding: 5px 10px; gap: 6px; border-radius: 999px; font-size: 13px; color: var(--ink, inherit); }
+.links-list .used-row > a { display: flex; align-items: center; gap: 12px; }

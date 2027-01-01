@@ -6,6 +6,7 @@
 
   const REPO = "https://github.com/simplynadaf/devsecops-by-sarvar-nadaf";
   const YOUTUBE = "https://www.youtube.com/@sarvar-nadaf";
+  const PLAYLIST = "https://www.youtube.com/playlist?list=PLDPH6lhuRNGA";
   const main = document.getElementById("main");
   const cache = new Map();
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -85,7 +86,7 @@
           <p class="lede rv d2"><span class="lede-long">Build a production grade <strong>DevSecOps pipeline on AWS</strong>, one stage at a time. Real tools, real failures, real fixes, from the first commit to a canary release in prod.</span><span class="lede-short">Build a production grade <strong>DevSecOps pipeline on AWS</strong>, one stage at a time, with real tools.</span></p>
           <div class="cta-row rv d3">
             <a class="btn btn-primary" href="/curriculum" data-link>Start the course ${svg("arrow")}</a>
-            <a class="btn btn-ghost" href="${YOUTUBE}" target="_blank" rel="noopener">${svg("play")} Watch on YouTube</a>
+            <a class="btn btn-ghost" href="${PLAYLIST}" target="_blank" rel="noopener">${svg("play")} Watch the playlist</a>
           </div>
           <div class="hero-stage rv d4">
             <div class="beam" id="beam" role="img" aria-label="A commit travelling through ${stageList.length} pipeline stages">
@@ -106,7 +107,7 @@
             <p class="rv">${premiered() ? "Every part is a short, real recording with the lesson, the code and every command linked under the video." : `${countdown()} The first parts are already recorded, tested end to end and waiting to go live.`}</p>
           </div>
           <div class="vids">${[...parts].sort((a, b) => a.number - b.number).slice(0, 6).map((p) => videoCard(p)).join("")}</div>
-          <div class="rail-nav"><a class="btn btn-ghost" href="/videos" data-link>All ${parts.length} videos ${svg("arrow")}</a><a class="btn btn-primary" href="${YOUTUBE}?sub_confirmation=1" target="_blank" rel="noopener">${svg("play")} Subscribe on YouTube</a></div>
+          <div class="rail-nav"><a class="btn btn-ghost" href="/videos" data-link>All ${parts.length} videos ${svg("arrow")}</a><a class="btn btn-ghost" href="${PLAYLIST}" target="_blank" rel="noopener">${svg("play")} Playlist</a><a class="btn btn-primary" href="${YOUTUBE}?sub_confirmation=1" target="_blank" rel="noopener">${svg("play")} Subscribe on YouTube</a></div>
         </div>
       </section>
 
@@ -460,6 +461,14 @@ ${dedication()}
     }));
   }
 
+  const partLinks = (p) => {
+    const out = [];
+    if (p.codePath) out.push(`<a href="${REPO}/tree/main/${esc(p.codePath)}" target="_blank" rel="noopener" aria-label="Part ${pad(p.number)} lesson and code on GitHub">${svg("code")}GitHub</a>`);
+    if (ytId(p.videoUrl)) out.push(`<a href="${esc(p.videoUrl)}" target="_blank" rel="noopener" aria-label="Part ${pad(p.number)} video on YouTube">${svg("play")}YouTube</a>`);
+    else if (p.status !== "planned") out.push(`<a href="${PLAYLIST}" target="_blank" rel="noopener" aria-label="The course playlist on YouTube">${svg("play")}Playlist</a>`);
+    if (p.articleUrl) out.push(`<a href="${esc(p.articleUrl)}" target="_blank" rel="noopener" aria-label="Part ${pad(p.number)} article on Dev.to">${svg("doc")}Dev.to</a>`);
+    return out.length ? `<span class="part-links">${out.join("")}</span>` : "";
+  };
   const partCard = (p, tmap, done) => `
     <article class="part-card glass lift rv ${done ? "is-done" : ""}" data-status="${esc(p.status)}" data-slug="${esc(p.slug)}">
       <div class="top"><span class="num">PART ${pad(p.number)}</span>${statusPill(p.status)}</div>
@@ -480,9 +489,10 @@ ${dedication()}
     const done = getDone().has(slug);
     setMeta(p.title, p.summary);
     const links = [
-      p.videoUrl ? `<a href="${esc(p.videoUrl)}" target="_blank" rel="noopener">${svg("play")}Watch the video</a>` : p.status !== "planned" ? `<a href="${YOUTUBE}" target="_blank" rel="noopener">${svg("play")}Watch on the YouTube channel</a>` : `<span>${svg("play")}Video coming soon</span>`,
+      p.videoUrl ? `<a href="${esc(p.videoUrl)}" target="_blank" rel="noopener">${svg("play")}Watch the video</a>` : p.status !== "planned" ? `<a href="${PLAYLIST}" target="_blank" rel="noopener">${svg("play")}Watch the course playlist</a>` : `<span>${svg("play")}Video coming soon</span>`,
       p.articleUrl ? `<a href="${esc(p.articleUrl)}" target="_blank" rel="noopener">${svg("doc")}Read the article</a>` : `<span>${svg("doc")}Article coming soon</span>`,
       p.codePath ? `<a href="${REPO}/tree/main/${esc(p.codePath)}" target="_blank" rel="noopener">${svg("code")}Lesson, code and commands</a>` : `<span>${svg("code")}Lesson and code coming soon</span>`,
+      ...(p.videoUrl ? [`<a href="${PLAYLIST}" target="_blank" rel="noopener">${svg("play")}The whole course playlist</a>`] : []),
     ];
     main.innerHTML = `
       <div class="wrap">
@@ -593,7 +603,7 @@ ${dedication()}
               <div><dt>Stage</dt><dd>${esc(stage?.name || t.stage)}</dd></div>
               <div><dt>Website</dt><dd><a class="link-arrow" href="${esc(t.website)}" target="_blank" rel="noopener">${esc(t.website.replace(/^https?:\/\/(www\.)?/, "").split("/")[0])}</a></dd></div>
             </dl></section>
-            <section class="box glass rv"><h2>Used in</h2>${usedIn.length ? `<div class="links-list">${usedIn.map((p) => `<a href="/parts/${esc(p.slug)}" data-link><span class="mono faint">${pad(p.number)}</span>${esc(p.title)}</a>`).join("")}</div>` : `<p class="muted">Used across the platform parts.</p>`}</section>
+            <section class="box glass rv"><h2>Used in</h2>${usedIn.length ? `<div class="links-list used-in">${usedIn.map((p) => `<div class="used-row"><a href="/parts/${esc(p.slug)}" data-link><span class="mono faint">${pad(p.number)}</span>${esc(p.title)}</a>${partLinks(p)}</div>`).join("")}</div>` : `<p class="muted">Used across the platform parts.</p>`}</section>
           </aside>
         </div>
       </div>`;
@@ -763,7 +773,7 @@ ${dedication()}
     const cover = id
       ? `<button class="vid-cover yt" type="button" data-yt="${esc(id)}" aria-label="Play part ${p.number}: ${esc(p.title)}"><img src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt="" loading="lazy"><span class="play">${svg("play")}</span></button>`
       : `<div class="vid-cover"><span class="vid-num">${pad(p.number)}</span><span class="vid-logos">${p.tools.filter((t) => t !== "jenkins" || p.tools.length === 1).slice(0, 3).map((t) => ico(t)).join("")}</span></div>`;
-    return `<article class="vid glass lift rv">${cover}<div class="vid-body"><div class="top"><span class="num">PART ${pad(p.number)}</span>${badge}</div><h3><a href="/parts/${esc(p.slug)}" data-link>${esc(p.title)}</a></h3><p>${esc(p.summary)}</p></div></article>`;
+    return `<article class="vid glass lift rv">${cover}<div class="vid-body"><div class="top"><span class="num">PART ${pad(p.number)}</span>${badge}</div><h3><a href="/parts/${esc(p.slug)}" data-link>${esc(p.title)}</a></h3><p>${esc(p.summary)}</p>${partLinks(p)}</div></article>`;
   }
   async function videosPage() {
     const modules = await api("/modules");
@@ -775,7 +785,7 @@ ${dedication()}
           <span class="eyebrow rv">Videos</span>
           <h1 class="rv">${premiered() ? "Watch every part." : `Premieres<br><span class="grad nowrap">1 January 2027.</span>`}</h1>
           <p class="lede rv">${parts.length} short, real recordings. Each one links the lesson, the code and every command in its description. ${premiered() ? "" : countdown()}</p>
-          <div class="cta-row left rv"><a class="btn btn-primary" href="${YOUTUBE}?sub_confirmation=1" target="_blank" rel="noopener">${svg("play")} Subscribe on YouTube</a></div>
+          <div class="cta-row left rv"><a class="btn btn-primary" href="${PLAYLIST}" target="_blank" rel="noopener">${svg("play")} Watch the playlist</a><a class="btn btn-ghost" href="${YOUTUBE}?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
         </header>
         ${modules.map((m, i) => `
           <section class="module">
