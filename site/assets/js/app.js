@@ -803,8 +803,10 @@ ${dedication()}
     f.title = b.getAttribute("aria-label") || "YouTube video";
     f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
     f.allowFullscreen = true;
-    b.replaceWith(Object.assign(document.createElement("div"), { className: "vid-cover playing" }));
-    e.target.closest(".vid").querySelector(".vid-cover").appendChild(f);
+    // build the player box first, then swap it in: the clicked element leaves the page when the cover is replaced
+    const box = Object.assign(document.createElement("div"), { className: "vid-cover playing" });
+    box.appendChild(f);
+    b.replaceWith(box);
   });
 
   function notFound() {
